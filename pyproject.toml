@@ -24,3 +24,7 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "-m 'not slow'"
+markers = [
+    "slow: full reproduction of the Phase 1 numbers (about 25 min); run with: pytest -m slow",
+]
