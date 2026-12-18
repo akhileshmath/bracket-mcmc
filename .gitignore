@@ -1,0 +1,27 @@
+# Environment
+.venv/
+.env
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Data, weights, logs
+data/*.npz
+weights/
+*.log
+
+# Large files (never commit)
+*.zip
+*.npz
+*.npy
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.ckpt
+*.vtu
+*.xdmf
+
+# Scratch runs and logs (never committed)
+scratch/

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bracket-mcmc"
+version = "0.0.1"
+description = "Decision-exact MCMC for PDE inverse problems with surrogate starting guesses and computable likelihood brackets"
+authors = [{ name = "Akhilesh Yadav" }]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy",
+    "scipy",
+    "scikit-learn",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+# torch = ["torch"]  # added later for FNO / DeepONet
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
