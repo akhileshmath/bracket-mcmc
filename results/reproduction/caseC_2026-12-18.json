@@ -1,0 +1,1238 @@
+{
+ "case": "C",
+ "created_utc": "2026-12-18T14:10:44+00:00",
+ "description": "Phase 1 reproduction of pilot case C, unchanged code, compared key by key.",
+ "thresholds": {
+  "match": "rel_diff <= 1e-10",
+  "close": "rel_diff <= 1e-6",
+  "DIFFERENT": "otherwise",
+  "rel_diff": "|new-old|/|old| (abs diff if old == 0)"
+ },
+ "git_commit": "7dba067fea1f0ee097a32fc34135c5530d95db24",
+ "git_commit_note": null,
+ "pilot_code": "pilot/bracket_mcmc_pilot (frozen, unedited); run in a copy under scratch/pilot_run_caseC",
+ "seeds_in_pilot_code": {
+  "data_py": "default_rng(0)",
+  "train_py": "MLPRegressor random_state=0",
+  "mc_py": "default_rng(7) truth+noise, default_rng(1) proposals/uniforms",
+  "mc2_DA": "default_rng(1)",
+  "mc3_DAg": "default_rng(1)"
+ },
+ "environment": {
+  "os": "Ubuntu 26.04.1 LTS (WSL2), kernel 6.6.87.2-microsoft-standard-WSL2",
+  "cpu": "AMD Ryzen 7 7435HS",
+  "logical_cpus": 4,
+  "ram": "9.7Gi",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 591.66 (not used)",
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "scikit_learn": "1.10.0",
+  "pyyaml": "6.0.5",
+  "thread_env": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1",
+  "threadpools": [
+   {
+    "user_api": "blas",
+    "internal_api": "openblas",
+    "version": "0.3.34.237.2",
+    "num_threads": 1,
+    "filepath": "/home/akhilesh/projects/bracket-mcmc/.venv/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-4b78795a.so"
+   },
+   {
+    "user_api": "openmp",
+    "internal_api": "openmp",
+    "version": null,
+    "num_threads": 1,
+    "filepath": "/home/akhilesh/projects/bracket-mcmc/.venv/lib/python3.12/site-packages/scikit_learn.libs/libgomp-6a29c32d.so.1.0.0"
+   },
+   {
+    "user_api": "blas",
+    "internal_api": "openblas",
+    "version": "0.3.31.dev",
+    "num_threads": 1,
+    "filepath": "/home/akhilesh/projects/bracket-mcmc/.venv/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-5f890258.so"
+   }
+  ]
+ },
+ "commands": [
+  {
+   "command": "cd scratch/pilot_run_caseC/bracket_mcmc_pilot && OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 SS=2 python data.py",
+   "log": "scratch/logs/caseC_01_data.log",
+   "wall_time_s": 48.35,
+   "peak_rss_MB": 164.3,
+   "exit_code": 0
+  },
+  {
+   "command": "cd scratch/pilot_run_caseC/bracket_mcmc_pilot && OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 SS=2 python train.py",
+   "log": "scratch/logs/caseC_02_train.log",
+   "wall_time_s": 134.93,
+   "peak_rss_MB": 1716.8,
+   "exit_code": 0
+  },
+  {
+   "command": "cd scratch/pilot_run_caseC/bracket_mcmc_pilot && OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 SS=2 python mc3.py 0.05 6000 0.05",
+   "log": "scratch/logs/caseC_03_mc3.log",
+   "wall_time_s": 314.5,
+   "peak_rss_MB": 73.2,
+   "exit_code": 0
+  }
+ ],
+ "data_py_output": {
+  "s_per_solve": 0.007852748195330302,
+  "prior_contrast_median": 431.2166428196468,
+  "prior_contrast_q95": 4895.046449408765,
+  "KL_var_explained": 0.6990531374879835,
+  "resid": 7.0818906294789485e-12
+ },
+ "surrogate": {
+  "POD_energy_lost": 0.007455877082711226,
+  "test_rel_energy_err_median": 0.5387220457471686,
+  "test_rel_energy_err_q95": 2.6360556816573157,
+  "test_rel_obs_err_median": 0.12131356227161327,
+  "test_rel_obs_err_q95": 0.39461042173952315,
+  "final_train_loss": 0.0005797046693363466,
+  "loss_per_stage": [
+   {
+    "lr": 0.002,
+    "loss": 0.00431404573507183,
+    "t_s": 22.054948329925537
+   },
+   {
+    "lr": 0.001,
+    "loss": 0.0017326581314210483,
+    "t_s": 43.433603048324585
+   },
+   {
+    "lr": 0.0005,
+    "loss": 0.0009824131389678718,
+    "t_s": 64.0888295173645
+   },
+   {
+    "lr": 0.0002,
+    "loss": 0.0006791674509955902,
+    "t_s": 84.70137929916382
+   },
+   {
+    "lr": 5e-05,
+    "loss": 0.0005797046693363466,
+    "t_s": 105.35414695739746
+   }
+  ],
+  "note": "test = samples 5000..5499 of data1.npz; train errors are not printed by train.py (only the MLP training loss). The pilot saved no surrogate errors, so there is no old value to compare."
+ },
+ "comparison": {
+  "chains": {
+   "old_file": "pilot/bracket_mcmc_pilot/results/caseC_all.json (line 1)",
+   "new_output": {
+    "SS": 2.0,
+    "noise": 0.05,
+    "beta": 0.05,
+    "NS": 6000,
+    "fe": {
+     "acc": 0.28,
+     "ms": 7.518260320027669
+    },
+    "iact_full": 470.5618042504875,
+    "sur_shift_sd": [
+     1.64,
+     0.94,
+     0.9
+    ],
+    "sur_acc": 0.3,
+    "P_w": {
+     "same": true,
+     "its": 36.41116666666667,
+     "q95": 72.0,
+     "und0": 1.0,
+     "stall": 0,
+     "ms": 7.806260983149211
+    },
+    "P_c": {
+     "same": true,
+     "its": 45.69016666666667,
+     "q95": 84.0,
+     "und0": 1.0,
+     "stall": 0,
+     "ms": 9.79098649819692
+    },
+    "PD_w": {
+     "same": true,
+     "its": 38.546,
+     "q95": 94.0,
+     "und0": 1.0,
+     "stall": 0,
+     "ms": 9.333411614100138
+    },
+    "DA": {
+     "promoted": 0.3515,
+     "acc": 0.1455,
+     "iact": 622.9515612919893
+    },
+    "eff": [
+     4.647956172981379,
+     7.433231792921127,
+     11.979682072841864
+    ],
+    "eps": [
+     160.95270021822827,
+     369.7401766059587,
+     979.7476398965292
+    ],
+    "te": [
+     2.732916155486807,
+     3.6455020122903044,
+     4.9156129165052915
+    ],
+    "del": [
+     13905.420062776415,
+     70582.44256355416,
+     486985.6086175513
+    ],
+    "warm": [
+     36.0,
+     54.0,
+     85.05000000000001
+    ],
+    "cold": [
+     43.0,
+     63.0,
+     99.05000000000001
+    ],
+    "kap": [
+     89.74067897185465,
+     193.33125834051023,
+     471.19087028714443
+    ],
+    "warm_mean": 56.92,
+    "cold_mean": 66.26333333333334,
+    "bound_violations": 0
+   },
+   "rows": [
+    {
+     "key": "SS",
+     "old": 2.0,
+     "new": 2.0,
+     "abs_diff": 0.0,
+     "rel_diff": 0.0,
+     "status": "match",
+     "timing": false,
+     "cause": null
+    },
+    {
+     "key": "noise",
+     "old": 0.05,
+     "new": 0.05,
+     "abs_diff": 0.0,
+     "rel_diff": 0.0,
+     "status": "match",
+     "timing": false,
+     "cause": null
+    },
+    {
+     "key": "beta",
+     "old": 0.05,
+     "new": 0.05,
+     "abs_diff": 0.0,
+     "rel_diff": 0.0,
+     "status": "match",
+     "timing": false,
+     "cause": null
+    },
+    {
+     "key": "NS",
+     "old": 6000,
+     "new": 6000,
+     "abs_diff": 0,
+     "rel_diff": 0.0,
+     "status": "match",
+     "timing": false,
+     "cause": null
+    },
+    {
+     "key": "fe.acc",
+     "old": 0.25,
+     "new": 0.28,
+     "abs_diff": 0.030000000000000027,
+     "rel_diff": 0.1200000000000001,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "fe.ms",
+     "old": 3.5079733530680337,
+     "new": 7.518260320027669,
+     "abs_diff": 4.010286966959635,
+     "rel_diff": 1.1431919696460304,
+     "status": "DIFFERENT",
+     "timing": true,
+     "cause": "platform: different CPU / machine. Not expected to match. The pilot's machine, library versions and thread settings are not recorded."
+    },
+    {
+     "key": "iact_full",
+     "old": 308.8803620380605,
+     "new": 470.5618042504875,
+     "abs_diff": 161.681442212427,
+     "rel_diff": 0.5234435790790236,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "sur_shift_sd[0]",
+     "old": 1.19,
+     "new": 1.64,
+     "abs_diff": 0.44999999999999996,
+     "rel_diff": 0.37815126050420167,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "sur_shift_sd[1]",
+     "old": 1.13,
+     "new": 0.94,
+     "abs_diff": 0.18999999999999995,
+     "rel_diff": 0.16814159292035394,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "sur_shift_sd[2]",
+     "old": 0.92,
+     "new": 0.9,
+     "abs_diff": 0.020000000000000018,
+     "rel_diff": 0.021739130434782625,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "sur_acc",
+     "old": 0.26566666666666666,
+     "new": 0.3,
+     "abs_diff": 0.03433333333333333,
+     "rel_diff": 0.12923462986198242,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "P_w.same",
+     "old": true,
+     "new": true,
+     "abs_diff": null,
+     "rel_diff": null,
+     "status": "match",
+     "timing": false,
+     "cause": null
+    },
+    {
+     "key": "P_w.its",
+     "old": 21.081833333333332,
+     "new": 36.41116666666667,
+     "abs_diff": 15.329333333333334,
+     "rel_diff": 0.727134736858749,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "P_w.q95",
+     "old": 40.0,
+     "new": 72.0,
+     "abs_diff": 32.0,
+     "rel_diff": 0.8,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "P_w.und0",
+     "old": 1.0,
+     "new": 1.0,
+     "abs_diff": 0.0,
+     "rel_diff": 0.0,
+     "status": "match",
+     "timing": false,
+     "cause": null
+    },
+    {
+     "key": "P_w.stall",
+     "old": 0,
+     "new": 0,
+     "abs_diff": 0,
+     "rel_diff": 0,
+     "status": "match",
+     "timing": false,
+     "cause": null
+    },
+    {
+     "key": "P_w.ms",
+     "old": 3.872239033381144,
+     "new": 7.806260983149211,
+     "abs_diff": 3.934021949768067,
+     "rel_diff": 1.0159553467268718,
+     "status": "DIFFERENT",
+     "timing": true,
+     "cause": "platform: different CPU / machine. Not expected to match. The pilot's machine, library versions and thread settings are not recorded."
+    },
+    {
+     "key": "P_c.same",
+     "old": true,
+     "new": true,
+     "abs_diff": null,
+     "rel_diff": null,
+     "status": "match",
+     "timing": false,
+     "cause": null
+    },
+    {
+     "key": "P_c.its",
+     "old": 26.893333333333334,
+     "new": 45.69016666666667,
+     "abs_diff": 18.796833333333336,
+     "rel_diff": 0.6989402578086267,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "P_c.q95",
+     "old": 46.0,
+     "new": 84.0,
+     "abs_diff": 38.0,
+     "rel_diff": 0.8260869565217391,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "P_c.und0",
+     "old": 1.0,
+     "new": 1.0,
+     "abs_diff": 0.0,
+     "rel_diff": 0.0,
+     "status": "match",
+     "timing": false,
+     "cause": null
+    },
+    {
+     "key": "P_c.stall",
+     "old": 0,
+     "new": 0,
+     "abs_diff": 0,
+     "rel_diff": 0,
+     "status": "match",
+     "timing": false,
+     "cause": null
+    },
+    {
+     "key": "P_c.ms",
+     "old": 4.712659319241841,
+     "new": 9.79098649819692,
+     "abs_diff": 5.078327178955079,
+     "rel_diff": 1.0775926785584122,
+     "status": "DIFFERENT",
+     "timing": true,
+     "cause": "platform: different CPU / machine. Not expected to match. The pilot's machine, library versions and thread settings are not recorded."
+    },
+    {
+     "key": "PD_w.same",
+     "old": true,
+     "new": true,
+     "abs_diff": null,
+     "rel_diff": null,
+     "status": "match",
+     "timing": false,
+     "cause": null
+    },
+    {
+     "key": "PD_w.its",
+     "old": 21.593166666666665,
+     "new": 38.546,
+     "abs_diff": 16.952833333333334,
+     "rel_diff": 0.7851017683063316,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "PD_w.q95",
+     "old": 51.0,
+     "new": 94.0,
+     "abs_diff": 43.0,
+     "rel_diff": 0.8431372549019608,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "PD_w.und0",
+     "old": 1.0,
+     "new": 1.0,
+     "abs_diff": 0.0,
+     "rel_diff": 0.0,
+     "status": "match",
+     "timing": false,
+     "cause": null
+    },
+    {
+     "key": "PD_w.stall",
+     "old": 0,
+     "new": 0,
+     "abs_diff": 0,
+     "rel_diff": 0,
+     "status": "match",
+     "timing": false,
+     "cause": null
+    },
+    {
+     "key": "PD_w.ms",
+     "old": 4.551754395167033,
+     "new": 9.333411614100138,
+     "abs_diff": 4.781657218933105,
+     "rel_diff": 1.0505086179540306,
+     "status": "DIFFERENT",
+     "timing": true,
+     "cause": "platform: different CPU / machine. Not expected to match. The pilot's machine, library versions and thread settings are not recorded."
+    },
+    {
+     "key": "DA.promoted",
+     "old": 0.3115,
+     "new": 0.3515,
+     "abs_diff": 0.03999999999999998,
+     "rel_diff": 0.1284109149277688,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "DA.acc",
+     "old": 0.12816666666666668,
+     "new": 0.1455,
+     "abs_diff": 0.01733333333333331,
+     "rel_diff": 0.1352405721716513,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "DA.iact",
+     "old": 541.6104361545287,
+     "new": 622.9515612919893,
+     "abs_diff": 81.34112513746061,
+     "rel_diff": 0.15018382163199845,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "eff[0]",
+     "old": 3.9705915356907764,
+     "new": 4.647956172981379,
+     "abs_diff": 0.6773646372906028,
+     "rel_diff": 0.17059539647982438,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "eff[1]",
+     "old": 4.871719270522616,
+     "new": 7.433231792921127,
+     "abs_diff": 2.5615125223985107,
+     "rel_diff": 0.5257923086614396,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "eff[2]",
+     "old": 5.929813534319134,
+     "new": 11.979682072841864,
+     "abs_diff": 6.04986853852273,
+     "rel_diff": 1.0202459998967541,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "eps[0]",
+     "old": 123.485873296815,
+     "new": 160.95270021822827,
+     "abs_diff": 37.46682692141327,
+     "rel_diff": 0.30340982268762584,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "eps[1]",
+     "old": 213.41374048638892,
+     "new": 369.7401766059587,
+     "abs_diff": 156.3264361195698,
+     "rel_diff": 0.7325040822736527,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "eps[2]",
+     "old": 359.5143346114072,
+     "new": 979.7476398965292,
+     "abs_diff": 620.233305285122,
+     "rel_diff": 1.7251977058314556,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "te[0]",
+     "old": 2.313753729808722,
+     "new": 2.732916155486807,
+     "abs_diff": 0.4191624256780848,
+     "rel_diff": 0.18116121014864314,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "te[1]",
+     "old": 3.0856821213242673,
+     "new": 3.6455020122903044,
+     "abs_diff": 0.559819890966037,
+     "rel_diff": 0.18142500392288685,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "te[2]",
+     "old": 4.011849610346006,
+     "new": 4.9156129165052915,
+     "abs_diff": 0.9037633061592851,
+     "rel_diff": 0.22527347581240442,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "del[0]",
+     "old": 8216.244022149082,
+     "new": 13905.420062776415,
+     "abs_diff": 5689.176040627333,
+     "rel_diff": 0.692430266833682,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "del[1]",
+     "old": 23910.374691805333,
+     "new": 70582.44256355416,
+     "abs_diff": 46672.06787174882,
+     "rel_diff": 1.9519588661128122,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "del[2]",
+     "old": 66676.2167619122,
+     "new": 486985.6086175513,
+     "abs_diff": 420309.39185563906,
+     "rel_diff": 6.303737858380329,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "warm[0]",
+     "old": 24.0,
+     "new": 36.0,
+     "abs_diff": 12.0,
+     "rel_diff": 0.5,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "warm[1]",
+     "old": 33.0,
+     "new": 54.0,
+     "abs_diff": 21.0,
+     "rel_diff": 0.6363636363636364,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "warm[2]",
+     "old": 49.0,
+     "new": 85.05000000000001,
+     "abs_diff": 36.05000000000001,
+     "rel_diff": 0.735714285714286,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "cold[0]",
+     "old": 28.950000000000003,
+     "new": 43.0,
+     "abs_diff": 14.049999999999997,
+     "rel_diff": 0.4853195164075992,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "cold[1]",
+     "old": 38.0,
+     "new": 63.0,
+     "abs_diff": 25.0,
+     "rel_diff": 0.6578947368421053,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "cold[2]",
+     "old": 56.0,
+     "new": 99.05000000000001,
+     "abs_diff": 43.05000000000001,
+     "rel_diff": 0.7687500000000002,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "kap[0]",
+     "old": 39.49743054815714,
+     "new": 89.74067897185465,
+     "abs_diff": 50.24324842369751,
+     "rel_diff": 1.2720637197510496,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "kap[1]",
+     "old": 67.75596468057779,
+     "new": 193.33125834051023,
+     "abs_diff": 125.57529365993244,
+     "rel_diff": 1.8533467016805463,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "kap[2]",
+     "old": 144.23580205378087,
+     "new": 471.19087028714443,
+     "abs_diff": 326.9550682333636,
+     "rel_diff": 2.2668093744953324,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "warm_mean",
+     "old": 34.21,
+     "new": 56.92,
+     "abs_diff": 22.71,
+     "rel_diff": 0.6638409821689565,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "cold_mean",
+     "old": 40.03,
+     "new": 66.26333333333334,
+     "abs_diff": 26.233333333333334,
+     "rel_diff": 0.655341826963111,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "bound_violations",
+     "old": 0,
+     "new": 0,
+     "abs_diff": 0,
+     "rel_diff": 0,
+     "status": "match",
+     "timing": false,
+     "cause": null
+    }
+   ],
+   "counts": {
+    "match": 14,
+    "close": 0,
+    "DIFFERENT": 42
+   }
+  },
+  "delayed_acceptance": {
+   "old_file": "pilot/bracket_mcmc_pilot/results/caseC_all.json (line 2)",
+   "new_output": {
+    "SS": 2.0,
+    "noise": 0.05,
+    "same": true,
+    "promoted": 0.3515,
+    "acc": 0.1455,
+    "DAg_its": 11.606,
+    "DA_fixed_its": null,
+    "width": {
+     "warm": [
+      72886.9566,
+      12810.9915,
+      5502.1345,
+      2712.4473,
+      1445.7238,
+      844.8479,
+      510.0229,
+      333.2075,
+      230.4287,
+      165.9093,
+      119.4706,
+      88.8452,
+      69.0227,
+      55.79,
+      45.2744,
+      37.7307
+     ],
+     "cold": [
+      130380.521,
+      67355.2215,
+      33696.1472,
+      19028.6958,
+      11127.5727,
+      6893.8948,
+      4512.7245,
+      2998.2692,
+      2040.1748,
+      1400.4407,
+      960.9547,
+      681.3073,
+      499.1461,
+      369.384,
+      279.0983,
+      214.8154
+     ]
+    },
+    "const_slack": 2.818186697366371
+   },
+   "rows": [
+    {
+     "key": "SS",
+     "old": 2.0,
+     "new": 2.0,
+     "abs_diff": 0.0,
+     "rel_diff": 0.0,
+     "status": "match",
+     "timing": false,
+     "cause": null
+    },
+    {
+     "key": "noise",
+     "old": 0.05,
+     "new": 0.05,
+     "abs_diff": 0.0,
+     "rel_diff": 0.0,
+     "status": "match",
+     "timing": false,
+     "cause": null
+    },
+    {
+     "key": "same",
+     "old": true,
+     "new": true,
+     "abs_diff": null,
+     "rel_diff": null,
+     "status": "match",
+     "timing": false,
+     "cause": null
+    },
+    {
+     "key": "promoted",
+     "old": 0.3115,
+     "new": 0.3515,
+     "abs_diff": 0.03999999999999998,
+     "rel_diff": 0.1284109149277688,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "acc",
+     "old": 0.12816666666666668,
+     "new": 0.1455,
+     "abs_diff": 0.01733333333333331,
+     "rel_diff": 0.1352405721716513,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "DAg_its",
+     "old": 7.566666666666666,
+     "new": 11.606,
+     "abs_diff": 4.039333333333333,
+     "rel_diff": 0.5338325991189428,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "DA_fixed_its",
+     "old": null,
+     "new": null,
+     "abs_diff": null,
+     "rel_diff": null,
+     "status": "match",
+     "timing": false,
+     "cause": null
+    },
+    {
+     "key": "width.warm[0]",
+     "old": 24252.1475,
+     "new": 72886.9566,
+     "abs_diff": 48634.809100000006,
+     "rel_diff": 2.005381548170116,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "width.warm[1]",
+     "old": 3737.726,
+     "new": 12810.9915,
+     "abs_diff": 9073.2655,
+     "rel_diff": 2.4274827796366023,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "width.warm[2]",
+     "old": 1037.7951,
+     "new": 5502.1345,
+     "abs_diff": 4464.3394,
+     "rel_diff": 4.301754170934127,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "width.warm[3]",
+     "old": 433.7292,
+     "new": 2712.4473,
+     "abs_diff": 2278.7181,
+     "rel_diff": 5.253780700031264,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "width.warm[4]",
+     "old": 211.4031,
+     "new": 1445.7238,
+     "abs_diff": 1234.3207,
+     "rel_diff": 5.838706717167345,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "width.warm[5]",
+     "old": 119.0157,
+     "new": 844.8479,
+     "abs_diff": 725.8322,
+     "rel_diff": 6.098625643507537,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "width.warm[6]",
+     "old": 77.1389,
+     "new": 510.0229,
+     "abs_diff": 432.884,
+     "rel_diff": 5.611747121102323,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "width.warm[7]",
+     "old": 54.748,
+     "new": 333.2075,
+     "abs_diff": 278.4595,
+     "rel_diff": 5.086204062248849,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "width.warm[8]",
+     "old": 41.335,
+     "new": 230.4287,
+     "abs_diff": 189.09369999999998,
+     "rel_diff": 4.574663118422643,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "width.warm[9]",
+     "old": 30.9008,
+     "new": 165.9093,
+     "abs_diff": 135.0085,
+     "rel_diff": 4.369094004038731,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "width.warm[10]",
+     "old": 23.555,
+     "new": 119.4706,
+     "abs_diff": 95.91560000000001,
+     "rel_diff": 4.071984716620675,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "width.warm[11]",
+     "old": 17.946,
+     "new": 88.8452,
+     "abs_diff": 70.89920000000001,
+     "rel_diff": 3.9506965340465845,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "width.warm[12]",
+     "old": 13.7595,
+     "new": 69.0227,
+     "abs_diff": 55.2632,
+     "rel_diff": 4.0163668737962865,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "width.warm[13]",
+     "old": 10.5867,
+     "new": 55.79,
+     "abs_diff": 45.2033,
+     "rel_diff": 4.2698196794090695,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "width.warm[14]",
+     "old": 8.146,
+     "new": 45.2744,
+     "abs_diff": 37.1284,
+     "rel_diff": 4.557868892708077,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "width.warm[15]",
+     "old": 6.2913,
+     "new": 37.7307,
+     "abs_diff": 31.4394,
+     "rel_diff": 4.997281960803014,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "width.cold[0]",
+     "old": 213956.5517,
+     "new": 130380.521,
+     "abs_diff": 83576.03070000002,
+     "rel_diff": 0.3906215071982767,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "width.cold[1]",
+     "old": 49059.4875,
+     "new": 67355.2215,
+     "abs_diff": 18295.733999999997,
+     "rel_diff": 0.3729295786059729,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "width.cold[2]",
+     "old": 17701.7245,
+     "new": 33696.1472,
+     "abs_diff": 15994.4227,
+     "rel_diff": 0.9035516680874792,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "width.cold[3]",
+     "old": 7233.4293,
+     "new": 19028.6958,
+     "abs_diff": 11795.266500000002,
+     "rel_diff": 1.6306603701787756,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "width.cold[4]",
+     "old": 3259.2832,
+     "new": 11127.5727,
+     "abs_diff": 7868.289500000001,
+     "rel_diff": 2.414116545625738,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "width.cold[5]",
+     "old": 1587.2874,
+     "new": 6893.8948,
+     "abs_diff": 5306.6074,
+     "rel_diff": 3.3431925434549536,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "width.cold[6]",
+     "old": 845.6276,
+     "new": 4512.7245,
+     "abs_diff": 3667.0969000000005,
+     "rel_diff": 4.336538802659706,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "width.cold[7]",
+     "old": 490.5678,
+     "new": 2998.2692,
+     "abs_diff": 2507.7014000000004,
+     "rel_diff": 5.111834490563792,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "width.cold[8]",
+     "old": 296.6288,
+     "new": 2040.1748,
+     "abs_diff": 1743.546,
+     "rel_diff": 5.877871602487688,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "width.cold[9]",
+     "old": 187.7178,
+     "new": 1400.4407,
+     "abs_diff": 1212.7229000000002,
+     "rel_diff": 6.46035112280242,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "width.cold[10]",
+     "old": 123.0035,
+     "new": 960.9547,
+     "abs_diff": 837.9512,
+     "rel_diff": 6.812417532834431,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "width.cold[11]",
+     "old": 84.8977,
+     "new": 681.3073,
+     "abs_diff": 596.4096000000001,
+     "rel_diff": 7.0250383697084855,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "width.cold[12]",
+     "old": 61.5257,
+     "new": 499.1461,
+     "abs_diff": 437.6204,
+     "rel_diff": 7.112806518251722,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "width.cold[13]",
+     "old": 45.424,
+     "new": 369.384,
+     "abs_diff": 323.96000000000004,
+     "rel_diff": 7.131912645297641,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "width.cold[14]",
+     "old": 34.4879,
+     "new": 279.0983,
+     "abs_diff": 244.6104,
+     "rel_diff": 7.092644086766662,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "width.cold[15]",
+     "old": 26.316,
+     "new": 214.8154,
+     "abs_diff": 188.4994,
+     "rel_diff": 7.162919896640828,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    },
+    {
+     "key": "const_slack",
+     "old": 3.058964025229291,
+     "new": 2.818186697366371,
+     "abs_diff": 0.24077732786291994,
+     "rel_diff": 0.07871204952953703,
+     "status": "DIFFERENT",
+     "timing": false,
+     "cause": "chain divergence: the reproduced FE chain makes different accept/reject decisions (fe.acc differs), so every chain statistic differs. Most likely: library version / platform, either (i) a different KL basis, because common.kl() depends on the tie order of np.argsort (non-stable) and on the eigenvector signs of np.linalg.eigh, or (ii) a rounding-level difference that flips one MH decision near the threshold, after which the chain diverges. Not an unset seed (all seeds used here are fixed and the run is deterministic on this machine). Not confirmed: the pilot's environment is unknown."
+    }
+   ],
+   "counts": {
+    "match": 4,
+    "close": 0,
+    "DIFFERENT": 36
+   }
+  }
+ },
+ "diagnostics": {}
+}

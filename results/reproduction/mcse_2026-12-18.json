@@ -1,0 +1,379 @@
+{
+ "created_utc": "2026-12-18T14:18:42+00:00",
+ "label": "observed numerically",
+ "description": "Monte Carlo standard errors (MCSE) of the reproduced pilot runs, and whether the saved pilot value lies within 2 MCSE of the new value. Per-step series were obtained by re-running the pilot's own unchanged functions (mc.run, mc3.DAg, mc2.iact) in scratch/tools/mcse_series.py; their averages equal the mc3.py output exactly (series_match_mc3_output).",
+ "caveats": [
+  "MCSE describes only the new chain. The old value has its own Monte Carlo error, so a fair two-sample test would use about sqrt(2) x MCSE if both errors are similar.",
+  "Batch means is reliable only when the batch size is much larger than the IACT of the series. The batch sizes here (300-2000) are close to the parameter IACT (400-1000), so the MCSE may be underestimated.",
+  "iact_full is a median of IACT estimates, not a mean, so batch means does not apply. Its uncertainty is the Madras-Sokal approximation var(tau) ~ 2(2M+1)/N tau^2, which is rough.",
+  "The comparison is meaningful only if old and new runs sample the same posterior. If the KL basis differs (see notes/reproduction.md), they do not, and the test cannot tell this apart from MC noise."
+ ],
+ "git_commit": "7dba067fea1f0ee097a32fc34135c5530d95db24",
+ "environment": {
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "scikit_learn": "1.10.0",
+  "thread_env": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1"
+ },
+ "seeds": "pilot defaults: default_rng(7) truth/noise, default_rng(1) proposals and uniforms (FE, P_w, DAg)",
+ "cases": {
+  "A": {
+   "command": "cd scratch/pilot_run/bracket_mcmc_pilot && OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 SS=1 python ../../tools/mcse_series.py A 0.05 20000 0.08 ../../logs/caseA_03_mc3.stdout ../../mcse/caseA.json",
+   "harness_wall_time_s": 204.68110466003418,
+   "series_match_mc3_output": true,
+   "checks": {
+    "fe.acc": {
+     "series": 0.3538,
+     "mc3": 0.3538
+    },
+    "iact_full": {
+     "series": 404.5578358966038,
+     "mc3": 404.5578358966038
+    },
+    "P_w.its": {
+     "series": 6.0314,
+     "mc3": 6.0314
+    },
+    "DAg_its": {
+     "series": 2.75355,
+     "mc3": 2.75355
+    },
+    "promoted": {
+     "series": 0.3592,
+     "mc3": 0.3592
+    },
+    "DAg per-step sum": {
+     "series": 2.75355,
+     "mc3": 2.75355
+    },
+    "iact_window tau == mc2.iact": {
+     "series": 404.5578358966038,
+     "mc3": 404.5578358966038
+    }
+   },
+   "stats": {
+    "fe.acc": {
+     "new": 0.3538,
+     "old": 0.34395,
+     "abs_diff": 0.009850000000000025,
+     "uncertainty": [
+      {
+       "method": "batch means, 10 batches of 2000",
+       "mcse": 0.002704112094980939,
+       "diff_over_mcse": 3.6426004743969225,
+       "old_within_2mcse": false
+      },
+      {
+       "method": "batch means, 20 batches of 1000",
+       "mcse": 0.0035619332420825387,
+       "diff_over_mcse": 2.7653522204254095,
+       "old_within_2mcse": false
+      }
+     ]
+    },
+    "P_w.its": {
+     "new": 6.0314,
+     "old": 4.90475,
+     "abs_diff": 1.1266499999999997,
+     "uncertainty": [
+      {
+       "method": "batch means, 10 batches of 2000",
+       "mcse": 0.24287224350811815,
+       "diff_over_mcse": 4.638858618532672,
+       "old_within_2mcse": false
+      },
+      {
+       "method": "batch means, 20 batches of 1000",
+       "mcse": 0.22756219970997402,
+       "diff_over_mcse": 4.950954075131569,
+       "old_within_2mcse": false
+      }
+     ]
+    },
+    "DAg_its": {
+     "new": 2.75355,
+     "old": 2.51025,
+     "abs_diff": 0.24330000000000007,
+     "uncertainty": [
+      {
+       "method": "batch means, 10 batches of 2000",
+       "mcse": 0.07463792043369555,
+       "diff_over_mcse": 3.2597371227154586,
+       "old_within_2mcse": false
+      },
+      {
+       "method": "batch means, 20 batches of 1000",
+       "mcse": 0.08064932130102391,
+       "diff_over_mcse": 3.0167643828257633,
+       "old_within_2mcse": false
+      }
+     ]
+    },
+    "iact_full": {
+     "new": 404.5578358966038,
+     "old": 438.68940102837735,
+     "abs_diff": 34.13156513177353,
+     "uncertainty": [
+      {
+       "method": "Madras-Sokal approximation, mean of the two middle components (not batch means)",
+       "mcse": 137.0707260008958,
+       "diff_over_mcse": 0.24900696251911927,
+       "old_within_2mcse": true,
+       "middle_components": [
+        {
+         "component": 14,
+         "tau": 391.78436121534287,
+         "window_M": 488
+        },
+        {
+         "component": 13,
+         "tau": 417.3313105778648,
+         "window_M": 660
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "B": {
+   "command": "cd scratch/pilot_run_caseB/bracket_mcmc_pilot && OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 SS=1 python ../../tools/mcse_series.py B 0.01 20000 0.02 ../../logs/caseB_03_mc3.stdout ../../mcse/caseB.json",
+   "harness_wall_time_s": 222.1068503856659,
+   "series_match_mc3_output": true,
+   "checks": {
+    "fe.acc": {
+     "series": 0.2533,
+     "mc3": 0.2533
+    },
+    "iact_full": {
+     "series": 506.7136320071027,
+     "mc3": 506.7136320071027
+    },
+    "P_w.its": {
+     "series": 5.6676,
+     "mc3": 5.6676
+    },
+    "DAg_its": {
+     "series": 2.1072,
+     "mc3": 2.1072
+    },
+    "promoted": {
+     "series": 0.26175,
+     "mc3": 0.26175
+    },
+    "DAg per-step sum": {
+     "series": 2.1072,
+     "mc3": 2.1072
+    },
+    "iact_window tau == mc2.iact": {
+     "series": 506.7136320071027,
+     "mc3": 506.7136320071027
+    }
+   },
+   "stats": {
+    "fe.acc": {
+     "new": 0.2533,
+     "old": 0.2426,
+     "abs_diff": 0.010700000000000015,
+     "uncertainty": [
+      {
+       "method": "batch means, 10 batches of 2000",
+       "mcse": 0.003002961501214725,
+       "diff_over_mcse": 3.5631492430628127,
+       "old_within_2mcse": false
+      },
+      {
+       "method": "batch means, 20 batches of 1000",
+       "mcse": 0.0032952118372923437,
+       "diff_over_mcse": 3.247135701233746,
+       "old_within_2mcse": false
+      }
+     ]
+    },
+    "P_w.its": {
+     "new": 5.6676,
+     "old": 4.8798,
+     "abs_diff": 0.7877999999999998,
+     "uncertainty": [
+      {
+       "method": "batch means, 10 batches of 2000",
+       "mcse": 0.05284404728380801,
+       "diff_over_mcse": 14.908017846721409,
+       "old_within_2mcse": false
+      },
+      {
+       "method": "batch means, 20 batches of 1000",
+       "mcse": 0.045853450768381876,
+       "diff_over_mcse": 17.180822529135042,
+       "old_within_2mcse": false
+      }
+     ]
+    },
+    "DAg_its": {
+     "new": 2.1072,
+     "old": 1.66145,
+     "abs_diff": 0.4457500000000001,
+     "uncertainty": [
+      {
+       "method": "batch means, 10 batches of 2000",
+       "mcse": 0.03139012583600136,
+       "diff_over_mcse": 14.200325361192691,
+       "old_within_2mcse": false
+      },
+      {
+       "method": "batch means, 20 batches of 1000",
+       "mcse": 0.028571848493154754,
+       "diff_over_mcse": 15.6010207077359,
+       "old_within_2mcse": false
+      }
+     ]
+    },
+    "iact_full": {
+     "new": 506.7136320071027,
+     "old": 782.0999891193044,
+     "abs_diff": 275.38635711220167,
+     "uncertainty": [
+      {
+       "method": "Madras-Sokal approximation, mean of the two middle components (not batch means)",
+       "mcse": 229.43635641040558,
+       "diff_over_mcse": 1.2002734066243745,
+       "old_within_2mcse": true,
+       "middle_components": [
+        {
+         "component": 14,
+         "tau": 459.8095436334743,
+         "window_M": 540
+        },
+        {
+         "component": 1,
+         "tau": 553.6177203807312,
+         "window_M": 1544
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "C": {
+   "command": "cd scratch/pilot_run_caseC/bracket_mcmc_pilot && OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 SS=2 python ../../tools/mcse_series.py C 0.05 6000 0.05 ../../logs/caseC_03_mc3.stdout ../../mcse/caseC.json",
+   "harness_wall_time_s": 124.9008731842041,
+   "series_match_mc3_output": true,
+   "checks": {
+    "fe.acc": {
+     "series": 0.28,
+     "mc3": 0.28
+    },
+    "iact_full": {
+     "series": 470.5618042504875,
+     "mc3": 470.5618042504875
+    },
+    "P_w.its": {
+     "series": 36.41116666666667,
+     "mc3": 36.41116666666667
+    },
+    "DAg_its": {
+     "series": 11.606,
+     "mc3": 11.606
+    },
+    "promoted": {
+     "series": 0.3515,
+     "mc3": 0.3515
+    },
+    "DAg per-step sum": {
+     "series": 11.606,
+     "mc3": 11.606
+    },
+    "iact_window tau == mc2.iact": {
+     "series": 470.5618042504875,
+     "mc3": 470.5618042504875
+    }
+   },
+   "stats": {
+    "fe.acc": {
+     "new": 0.28,
+     "old": 0.25,
+     "abs_diff": 0.030000000000000027,
+     "uncertainty": [
+      {
+       "method": "batch means, 10 batches of 600",
+       "mcse": 0.006516834799384525,
+       "diff_over_mcse": 4.6034617914257,
+       "old_within_2mcse": false
+      },
+      {
+       "method": "batch means, 20 batches of 300",
+       "mcse": 0.0067190921135529425,
+       "diff_over_mcse": 4.4648889303790975,
+       "old_within_2mcse": false
+      }
+     ]
+    },
+    "P_w.its": {
+     "new": 36.41116666666667,
+     "old": 21.081833333333332,
+     "abs_diff": 15.329333333333334,
+     "uncertainty": [
+      {
+       "method": "batch means, 10 batches of 600",
+       "mcse": 2.067330569139528,
+       "diff_over_mcse": 7.4150373250243025,
+       "old_within_2mcse": false
+      },
+      {
+       "method": "batch means, 20 batches of 300",
+       "mcse": 1.9355541581476883,
+       "diff_over_mcse": 7.919867945210791,
+       "old_within_2mcse": false
+      }
+     ]
+    },
+    "DAg_its": {
+     "new": 11.606,
+     "old": 7.566666666666666,
+     "abs_diff": 4.039333333333333,
+     "uncertainty": [
+      {
+       "method": "batch means, 10 batches of 600",
+       "mcse": 0.7259681998273022,
+       "diff_over_mcse": 5.564063734877416,
+       "old_within_2mcse": false
+      },
+      {
+       "method": "batch means, 20 batches of 300",
+       "mcse": 0.5688504669956505,
+       "diff_over_mcse": 7.100870207010341,
+       "old_within_2mcse": false
+      }
+     ]
+    },
+    "iact_full": {
+     "new": 470.5618042504875,
+     "old": 308.8803620380605,
+     "abs_diff": 161.681442212427,
+     "uncertainty": [
+      {
+       "method": "Madras-Sokal approximation, mean of the two middle components (not batch means)",
+       "mcse": 353.9677842354363,
+       "diff_over_mcse": 0.45676880612639886,
+       "old_within_2mcse": true,
+       "middle_components": [
+        {
+         "component": 8,
+         "tau": 452.14576621951585,
+         "window_M": 548
+        },
+        {
+         "component": 7,
+         "tau": 488.97784228145923,
+         "window_M": 1184
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

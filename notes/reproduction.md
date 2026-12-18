@@ -113,3 +113,80 @@ loss 7.23e-5. `train.py` prints no training-set error, only the MLP loss.
    random stream is not shared with the FE chain. DA vs FE is not a common-random-numbers comparison.
 9. `mesh.py:2`: writes `cm.py` into the working folder (a side effect, not randomness, but it changes the folder between runs).
 10. Not a seed issue, but it limits reproducibility: an MH chain is chaotic under rounding (see cause 2).
+
+## Case C (added later on 2026-12-18)
+
+Run in a fresh copy, `scratch/pilot_run_caseC/bracket_mcmc_pilot/`, with the README arguments:
+`SS=2 python data.py` (48 s, 0.17 GB), `SS=2 python train.py` (2 min 15 s, 1.7 GB),
+`SS=2 python mc3.py 0.05 6000 0.05` (5 min 15 s, 0.07 GB). Result file:
+`results/reproduction/caseC_2026-12-18.json`. The old values come from
+`pilot/bracket_mcmc_pilot/results/caseC_all.json` (two JSON lines in one file).
+
+- 18 of 96 keys match, 0 close, 78 DIFFERENT (4 of them wall times). Observed numerically.
+- The checks hold again: `same = true` for P_w, P_c, PD_w and DAg; 0 stalls; 0 bound violations.
+- The differences are much larger than in A and B: fe.acc 0.28 vs 0.25; posterior
+  contrast `kap` median 193 vs 68; P_w.its 36.4 vs 21.1; DAg_its 11.6 vs 7.57.
+- Surrogate for SS=2 (no old value saved): relative energy error median 0.539, 95% 2.64;
+  relative observation error median 0.121, 95% 0.395; POD energy lost 7.5e-3.
+  Prior contrast median 431, 95% 4895 (from `data.py`).
+
+## Statistical comparison (observed numerically)
+
+File: `results/reproduction/mcse_2026-12-18.json`. The per-step series came from
+re-running the pilot's own functions (`mc.run`, `mc3.DAg`, `mc2.iact`) with
+`scratch/tools/mcse_series.py`. Their averages equal the `mc3.py` output exactly in all three cases.
+MCSE: batch means with 10 and 20 batches; for `iact_full` (a median, not a mean)
+the rough Madras-Sokal approximation. "Within" = |new - old| <= 2 MCSE.
+
+| case | key | new ± MCSE (10 b / 20 b) | old | \|d\|/MCSE | old within 2 MCSE? |
+|---|---|---|---|---|---|
+| A | fe.acc | 0.3538 ± 0.0027 / 0.0036 | 0.34395 | 3.6 / 2.8 | no |
+| A | iact_full | 405 ± 137 (approx.) | 439 | 0.25 | yes |
+| A | P_w.its | 6.031 ± 0.243 / 0.228 | 4.905 | 4.6 / 5.0 | no |
+| A | DAg_its | 2.754 ± 0.075 / 0.081 | 2.510 | 3.3 / 3.0 | no |
+| B | fe.acc | 0.2533 ± 0.0030 / 0.0033 | 0.2426 | 3.6 / 3.3 | no |
+| B | iact_full | 507 ± 229 (approx.) | 782 | 1.2 | yes |
+| B | P_w.its | 5.668 ± 0.053 / 0.046 | 4.880 | 14.9 / 17.2 | no |
+| B | DAg_its | 2.107 ± 0.031 / 0.029 | 1.661 | 14.2 / 15.6 | no |
+| C | fe.acc | 0.280 ± 0.0065 / 0.0067 | 0.250 | 4.6 / 4.5 | no |
+| C | iact_full | 471 ± 354 (approx.) | 309 | 0.46 | yes |
+| C | P_w.its | 36.41 ± 2.07 / 1.94 | 21.08 | 7.4 / 7.9 | no |
+| C | DAg_its | 11.61 ± 0.73 / 0.57 | 7.57 | 5.6 / 7.1 | no |
+
+Caveats: (1) the MCSE covers only the new chain; the old value has its own error,
+so a two-sample test would use about sqrt(2) x MCSE (2.83 MCSE); A fe.acc with 20
+batches (2.77) would then be inside, all other "no" stay "no". (2) Batch sizes
+(300-2000) are not much larger than the IACT (400-1000), so the MCSE may be too small.
+(3) The `iact_full` uncertainty is rough.
+
+What this suggests (conjectured): a rounding flip alone would give a different chain
+on the same posterior, so the differences should look like Monte Carlo noise. They are
+3 to 17 MCSE, and in the same direction in all cases (more PCG iterations, higher
+contrast). This favours cause 1 (a different KL basis, so a different truth, data and
+posterior) over cause 2. It is still not confirmed.
+
+## Proposed fixes for Phase 2 (not applied)
+
+1. KL mode order: replace the non-stable `argsort` by an explicit, documented rule
+   (sort by eigenvalue, then by a fixed tie-break such as (i + j, i)), and never cut
+   inside a tie group. At d = 16 the cut splits (5,0)/(0,5): **decision for Akhilesh**:
+   keep d = 16 with a fixed rule (anisotropic field), or use d = 15 or 17 (17 is inside the d = 16 to 64 scope).
+2. Eigenvector signs: fix a sign convention after every `eigh` (KL in `common.kl`,
+   POD in `train.py`), for example the entry of largest absolute value is positive.
+3. Save the KL basis `M` (or its hash) with the data and the surrogate, and check it
+   when loading, so a different basis is detected and not silently used.
+4. Seeds: one root seed in the YAML config; independent streams from
+   `numpy.random.SeedSequence.spawn` for truth, noise, proposals, DA uniforms and training;
+   all seeds written to the result JSON.
+5. Threads and environment: set thread variables in the run script and record
+   `threadpoolctl` info, package versions and the git hash in every result JSON.
+6. Results: written directly as JSON by the run script (no copying from stdout), plus the
+   per-step series (decisions, PCG iterations), so MCSE needs no re-run.
+7. Chains: random starts from the prior, burn-in, several chains with different seeds,
+   R-hat and ESS (as in the pilot review).
+8. Delayed acceptance: share the proposal and first-stage uniform streams with the FE
+   chain (common random numbers), using a separate stream for the second-stage uniform.
+9. Training: one seeded generator for all stages (no reset of `RandomState(0)` at every
+   `fit`), or document the reset; remove the dead `r0 = default_rng(3)`.
+10. Tests: basis hash is stable; two runs are bitwise identical; the decision-equality
+    and bracket tests required by the project instructions.
