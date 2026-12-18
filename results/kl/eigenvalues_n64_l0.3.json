@@ -1,0 +1,1031 @@
+{
+ "description": "2D KL eigenvalues lambda_(i,j) = w_i w_j of the separable exponential covariance on the n x n cell centres, grouped by relative gap <= kl.TIE_RTOL. A cut d is valid if it falls between groups. 'explained' = sum of the first d eigenvalues (the total is 1).",
+ "label": "observed numerically",
+ "n": 64,
+ "ell": 0.3,
+ "tie_rtol": 1e-08,
+ "eigenvalues_1d": [
+  0.43640674465019996,
+  0.21697894493039588,
+  0.10715445909475022,
+  0.059459374733227086,
+  0.03680919366882561,
+  0.02475775176413238,
+  0.01770775458897814,
+  0.013266648084718719,
+  0.010302687421212844,
+  0.008232032718563473,
+  0.006731161777174811,
+  0.0056099259056877045,
+  0.0047509654614760225,
+  0.004078811267286245,
+  0.0035432115251321943,
+  0.0031096904336080297,
+  0.0027539750998796762,
+  0.002458584990040366,
+  0.0022106778188974016,
+  0.002000650589448082,
+  0.0018212083135041228,
+  0.0016667302207616103,
+  0.001532829782844899,
+  0.0014160437613401214,
+  0.001313608841331738,
+  0.001223298785658429,
+  0.0011433040918501214,
+  0.001072141944841891,
+  0.0010085880616369184,
+  0.0009516245560863623,
+  0.000900399664607527,
+  0.0008541963492072193,
+  0.0008124076121127641,
+  0.0007745169326719523,
+  0.0007400826481412629,
+  0.0007087253962557963,
+  0.000680117953291803,
+  0.0006539769600749008,
+  0.0006300561462220302,
+  0.0006081407511302692,
+  0.0005880429068206059,
+  0.0005695977984021958,
+  0.0005526604567376005,
+  0.0005371030678371477,
+  0.0005228127067703277,
+  0.0005096894220606424,
+  0.0004976446108218017,
+  0.0004865996361971187,
+  0.0004764846476496442,
+  0.0004672375718359782,
+  0.0004588032475693949,
+  0.0004511326830405007,
+  0.00044418241724860394,
+  0.0004379139706834755,
+  0.0004322933728291594,
+  0.00042729075614670106,
+  0.00042288000792151467,
+  0.00041903847280242714,
+  0.00041574670006809614,
+  0.00041298823067866674,
+  0.00041074942004233205,
+  0.00040901929317646276,
+  0.0004077894295979317,
+  0.00040705387585521425
+ ],
+ "one_d_all_distinct": true,
+ "total": 1.0000000000000002,
+ "valid_cuts_16_64": [
+  17,
+  19,
+  21,
+  23,
+  25,
+  27,
+  29,
+  31,
+  33,
+  35,
+  36,
+  38,
+  40,
+  42,
+  44,
+  46,
+  48,
+  50,
+  52,
+  54,
+  56,
+  58,
+  60,
+  62,
+  64
+ ],
+ "explained_at": {
+  "15": 0.6882486876357405,
+  "16": 0.6990531374879835,
+  "17": 0.7098575873402261,
+  "note": "d=16 is not a cut; value is sum of first 16 sorted"
+ },
+ "groups": [
+  {
+   "eigenvalue": 0.19045084677618485,
+   "multiplicity": 1,
+   "cumulative": 1,
+   "modes": [
+    [
+     0,
+     0
+    ]
+   ],
+   "rel_gap_to_next": 0.5028057022713651,
+   "explained": 0.19045084677618485
+  },
+  {
+   "eigenvalue": 0.09469107501470907,
+   "multiplicity": 2,
+   "cumulative": 3,
+   "modes": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "rel_gap_to_next": 0.502805702271365,
+   "explained": 0.379832996805603
+  },
+  {
+   "eigenvalue": 0.04707986254310777,
+   "multiplicity": 1,
+   "cumulative": 4,
+   "modes": [
+    [
+     1,
+     1
+    ]
+   ],
+   "rel_gap_to_next": 0.006731835177399293,
+   "explained": 0.42691285934871076
+  },
+  {
+   "eigenvalue": 0.04676292866829295,
+   "multiplicity": 2,
+   "cumulative": 6,
+   "modes": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "rel_gap_to_next": 0.44510592246421815,
+   "explained": 0.5204387166852966
+  },
+  {
+   "eigenvalue": 0.025948472166263985,
+   "multiplicity": 2,
+   "cumulative": 8,
+   "modes": [
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "rel_gap_to_next": 0.10398341258819116,
+   "explained": 0.5723356610178246
+  },
+  {
+   "eigenvalue": 0.023250261478966163,
+   "multiplicity": 2,
+   "cumulative": 10,
+   "modes": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "rel_gap_to_next": 0.3090924849708305,
+   "explained": 0.6188361839757569
+  },
+  {
+   "eigenvalue": 0.016063780382210936,
+   "multiplicity": 2,
+   "cumulative": 12,
+   "modes": [
+    [
+     0,
+     4
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "rel_gap_to_next": 0.19686200328512177,
+   "explained": 0.6509637447401788
+  },
+  {
+   "eigenvalue": 0.012901432395836653,
+   "multiplicity": 2,
+   "cumulative": 14,
+   "modes": [
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "rel_gap_to_next": 0.11001524857086317,
+   "explained": 0.6767666095318521
+  },
+  {
+   "eigenvalue": 0.011482078103888496,
+   "multiplicity": 1,
+   "cumulative": 15,
+   "modes": [
+    [
+     2,
+     2
+    ]
+   ],
+   "rel_gap_to_next": 0.05901616811126327,
+   "explained": 0.6882486876357405
+  },
+  {
+   "eigenvalue": 0.010804449852242758,
+   "multiplicity": 2,
+   "cumulative": 17,
+   "modes": [
+    [
+     0,
+     5
+    ],
+    [
+     5,
+     0
+    ]
+   ],
+   "rel_gap_to_next": 0.26078420324728463,
+   "explained": 0.7098575873402261
+  },
+  {
+   "eigenvalue": 0.007986820006000388,
+   "multiplicity": 2,
+   "cumulative": 19,
+   "modes": [
+    [
+     1,
+     4
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "rel_gap_to_next": 0.032432992175257185,
+   "explained": 0.7258312273522268
+  },
+  {
+   "eigenvalue": 0.00772778353524059,
+   "multiplicity": 2,
+   "cumulative": 21,
+   "modes": [
+    [
+     0,
+     6
+    ],
+    [
+     6,
+     0
+    ]
+   ],
+   "rel_gap_to_next": 0.17552851880540585,
+   "explained": 0.741286794422708
+  },
+  {
+   "eigenvalue": 0.006371337137651006,
+   "multiplicity": 2,
+   "cumulative": 23,
+   "modes": [
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "rel_gap_to_next": 0.09129675953602978,
+   "explained": 0.75402946869801
+  },
+  {
+   "eigenvalue": 0.005789654703071906,
+   "multiplicity": 2,
+   "cumulative": 25,
+   "modes": [
+    [
+     0,
+     7
+    ],
+    [
+     7,
+     0
+    ]
+   ],
+   "rel_gap_to_next": 0.07215349927866445,
+   "explained": 0.7656087781041538
+  },
+  {
+   "eigenvalue": 0.005371910856630091,
+   "multiplicity": 2,
+   "cumulative": 27,
+   "modes": [
+    [
+     1,
+     5
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "rel_gap_to_next": 0.16302366166578677,
+   "explained": 0.776352599817414
+  },
+  {
+   "eigenvalue": 0.00449616227864006,
+   "multiplicity": 2,
+   "cumulative": 29,
+   "modes": [
+    [
+     0,
+     8
+    ],
+    [
+     8,
+     0
+    ]
+   ],
+   "rel_gap_to_next": 0.12274758052328959,
+   "explained": 0.7853449243746942
+  },
+  {
+   "eigenvalue": 0.003944269237296912,
+   "multiplicity": 2,
+   "cumulative": 31,
+   "modes": [
+    [
+     2,
+     4
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "rel_gap_to_next": 0.025875345559321715,
+   "explained": 0.793233462849288
+  },
+  {
+   "eigenvalue": 0.0038422099078028525,
+   "multiplicity": 2,
+   "cumulative": 33,
+   "modes": [
+    [
+     1,
+     6
+    ],
+    [
+     6,
+     1
+    ]
+   ],
+   "rel_gap_to_next": 0.06498741954039118,
+   "explained": 0.8009178826648937
+  },
+  {
+   "eigenvalue": 0.003592514600562221,
+   "multiplicity": 2,
+   "cumulative": 35,
+   "modes": [
+    [
+     0,
+     9
+    ],
+    [
+     9,
+     0
+    ]
+   ],
+   "rel_gap_to_next": 0.015893423755873295,
+   "explained": 0.8081029118660181
+  },
+  {
+   "eigenvalue": 0.0035354172436663236,
+   "multiplicity": 1,
+   "cumulative": 36,
+   "modes": [
+    [
+     3,
+     3
+    ]
+   ],
+   "rel_gap_to_next": 0.16911521429238113,
+   "explained": 0.8116383291096845
+  },
+  {
+   "eigenvalue": 0.002937524398890714,
+   "multiplicity": 2,
+   "cumulative": 38,
+   "modes": [
+    [
+     0,
+     10
+    ],
+    [
+     10,
+     0
+    ]
+   ],
+   "rel_gap_to_next": 0.02006488685773873,
+   "explained": 0.8175133779074659
+  },
+  {
+   "eigenvalue": 0.0028785833041851247,
+   "multiplicity": 2,
+   "cumulative": 40,
+   "modes": [
+    [
+     1,
+     7
+    ],
+    [
+     7,
+     1
+    ]
+   ],
+   "rel_gap_to_next": 0.07839960899144713,
+   "explained": 0.8232705445158361
+  },
+  {
+   "eigenvalue": 0.002652903498687703,
+   "multiplicity": 2,
+   "cumulative": 42,
+   "modes": [
+    [
+     2,
+     5
+    ],
+    [
+     5,
+     2
+    ]
+   ],
+   "rel_gap_to_next": 0.07715847808220772,
+   "explained": 0.8285763515132115
+  },
+  {
+   "eigenvalue": 0.0024482095022299957,
+   "multiplicity": 2,
+   "cumulative": 44,
+   "modes": [
+    [
+     0,
+     11
+    ],
+    [
+     11,
+     0
+    ]
+   ],
+   "rel_gap_to_next": 0.08689748791261151,
+   "explained": 0.8334727705176715
+  },
+  {
+   "eigenvalue": 0.002235466246602424,
+   "multiplicity": 2,
+   "cumulative": 46,
+   "modes": [
+    [
+     1,
+     8
+    ],
+    [
+     8,
+     1
+    ]
+   ],
+   "rel_gap_to_next": 0.020941764023922727,
+   "explained": 0.8379437030108764
+  },
+  {
+   "eigenvalue": 0.002188651639982632,
+   "multiplicity": 2,
+   "cumulative": 48,
+   "modes": [
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "rel_gap_to_next": 0.05268004596440055,
+   "explained": 0.8423210062908416
+  },
+  {
+   "eigenvalue": 0.002073353370988286,
+   "multiplicity": 2,
+   "cumulative": 50,
+   "modes": [
+    [
+     0,
+     12
+    ],
+    [
+     12,
+     0
+    ]
+   ],
+   "rel_gap_to_next": 0.08483286480968441,
+   "explained": 0.8464677130328182
+  },
+  {
+   "eigenvalue": 0.0018974648647645334,
+   "multiplicity": 2,
+   "cumulative": 52,
+   "modes": [
+    [
+     2,
+     6
+    ],
+    [
+     6,
+     2
+    ]
+   ],
+   "rel_gap_to_next": 0.058650409251157706,
+   "explained": 0.8502626427623473
+  },
+  {
+   "eigenvalue": 0.0017861777739064009,
+   "multiplicity": 2,
+   "cumulative": 54,
+   "modes": [
+    [
+     1,
+     9
+    ],
+    [
+     9,
+     1
+    ]
+   ],
+   "rel_gap_to_next": 0.0034470402651963134,
+   "explained": 0.8538349983101601
+  },
+  {
+   "eigenvalue": 0.0017800207471989468,
+   "multiplicity": 2,
+   "cumulative": 56,
+   "modes": [
+    [
+     0,
+     13
+    ],
+    [
+     13,
+     0
+    ]
+   ],
+   "rel_gap_to_next": 0.1313127053584907,
+   "explained": 0.857395039804558
+  },
+  {
+   "eigenvalue": 0.001546281407290011,
+   "multiplicity": 2,
+   "cumulative": 58,
+   "modes": [
+    [
+     0,
+     14
+    ],
+    [
+     14,
+     0
+    ]
+   ],
+   "rel_gap_to_next": 0.047986716547470734,
+   "explained": 0.860487602619138
+  },
+  {
+   "eigenvalue": 0.001472080439695761,
+   "multiplicity": 2,
+   "cumulative": 60,
+   "modes": [
+    [
+     3,
+     5
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "rel_gap_to_next": 0.00785287190620596,
+   "explained": 0.8634317634985296
+  },
+  {
+   "eigenvalue": 0.001460520380567199,
+   "multiplicity": 2,
+   "cumulative": 62,
+   "modes": [
+    [
+     1,
+     10
+    ],
+    [
+     10,
+     1
+    ]
+   ],
+   "rel_gap_to_next": 0.026661648523958404,
+   "explained": 0.866352804259664
+  },
+  {
+   "eigenvalue": 0.0014215804995184383,
+   "multiplicity": 2,
+   "cumulative": 64,
+   "modes": [
+    [
+     2,
+     7
+    ],
+    [
+     7,
+     2
+    ]
+   ],
+   "rel_gap_to_next": 0.045365436948196405,
+   "explained": 0.8691959652587009
+  },
+  {
+   "eigenvalue": 0.001357089879000749,
+   "multiplicity": 2,
+   "cumulative": 66,
+   "modes": [
+    [
+     0,
+     15
+    ],
+    [
+     15,
+     0
+    ]
+   ],
+   "rel_gap_to_next": 0.0016013238955386675,
+   "explained": 0.8719101450167024
+  },
+  {
+   "eigenvalue": 0.0013549167385491115,
+   "multiplicity": 1,
+   "cumulative": 67,
+   "modes": [
+    [
+     4,
+     4
+    ]
+   ],
+   "rel_gap_to_next": 0.101615789722054,
+   "explained": 0.8732650617552515
+  },
+  {
+   "eigenvalue": 0.0012172358041538137,
+   "multiplicity": 2,
+   "cumulative": 69,
+   "modes": [
+    [
+     1,
+     11
+    ],
+    [
+     11,
+     1
+    ]
+   ],
+   "rel_gap_to_next": 0.012637235870915158,
+   "explained": 0.8756995333635592
+  },
+  {
+   "eigenvalue": 0.001201853308186199,
+   "multiplicity": 2,
+   "cumulative": 71,
+   "modes": [
+    [
+     0,
+     16
+    ],
+    [
+     16,
+     0
+    ]
+   ],
+   "rel_gap_to_next": 0.08143623658328046,
+   "explained": 0.8781032399799316
+  },
+  {
+   "eigenvalue": 0.0011039788978423493,
+   "multiplicity": 2,
+   "cumulative": 73,
+   "modes": [
+    [
+     2,
+     8
+    ],
+    [
+     8,
+     2
+    ]
+   ],
+   "rel_gap_to_next": 0.028112698488754057,
+   "explained": 0.8803111977756163
+  },
+  {
+   "eigenvalue": 0.0010729430719493603,
+   "multiplicity": 2,
+   "cumulative": 75,
+   "modes": [
+    [
+     0,
+     17
+    ],
+    [
+     17,
+     0
+    ]
+   ],
+   "rel_gap_to_next": 0.01868790309895766,
+   "explained": 0.882457083919515
+  },
+  {
+   "eigenvalue": 0.0010528920157900727,
+   "multiplicity": 2,
+   "cumulative": 77,
+   "modes": [
+    [
+     3,
+     6
+    ],
+    [
+     6,
+     3
+    ]
+   ],
+   "rel_gap_to_next": 0.020925738088840067,
+   "explained": 0.8845628679510952
+  },
+  {
+   "eigenvalue": 0.0010308594732318188,
+   "multiplicity": 2,
+   "cumulative": 79,
+   "modes": [
+    [
+     1,
+     12
+    ],
+    [
+     12,
+     1
+    ]
+   ],
+   "rel_gap_to_next": 0.06412587218038192,
+   "explained": 0.8866245868975589
+  },
+  {
+   "eigenvalue": 0.0009647547104154194,
+   "multiplicity": 2,
+   "cumulative": 81,
+   "modes": [
+    [
+     0,
+     18
+    ],
+    [
+     18,
+     0
+    ]
+   ],
+   "rel_gap_to_next": 0.055394216112974334,
+   "explained": 0.8885540963183897
+  },
+  {
+   "eigenvalue": 0.0009113128794906577,
+   "multiplicity": 2,
+   "cumulative": 83,
+   "modes": [
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     4
+    ]
+   ],
+   "rel_gap_to_next": 0.02885585701298856,
+   "explained": 0.890376722077371
+  },
+  {
+   "eigenvalue": 0.0008850161653459804,
+   "multiplicity": 2,
+   "cumulative": 85,
+   "modes": [
+    [
+     1,
+     13
+    ],
+    [
+     13,
+     1
+    ]
+   ],
+   "rel_gap_to_next": 0.003296156897749918,
+   "explained": 0.8921467544080629
+  },
+  {
+   "eigenvalue": 0.000882099013207955,
+   "multiplicity": 2,
+   "cumulative": 87,
+   "modes": [
+    [
+     2,
+     9
+    ],
+    [
+     9,
+     2
+    ]
+   ],
+   "rel_gap_to_next": 0.010204752697406935,
+   "explained": 0.8939109524344788
+  },
+  {
+   "eigenvalue": 0.0008730974109235412,
+   "multiplicity": 2,
+   "cumulative": 89,
+   "modes": [
+    [
+     0,
+     19
+    ],
+    [
+     19,
+     0
+    ]
+   ],
+   "rel_gap_to_next": 0.08969196165006599,
+   "explained": 0.895657147256326
+  },
+  {
+   "eigenvalue": 0.000794787591426215,
+   "multiplicity": 2,
+   "cumulative": 91,
+   "modes": [
+    [
+     0,
+     20
+    ],
+    [
+     20,
+     0
+    ]
+   ],
+   "rel_gap_to_next": 0.007500106402489971,
+   "explained": 0.8972467224391784
+  },
+  {
+   "eigenvalue": 0.0007888265999231397,
+   "multiplicity": 2,
+   "cumulative": 93,
+   "modes": [
+    [
+     3,
+     7
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "rel_gap_to_next": 0.025384921777090647,
+   "explained": 0.8988243756390246
+  },
+  {
+   "eigenvalue": 0.0007688022983884024,
+   "multiplicity": 2,
+   "cumulative": 95,
+   "modes": [
+    [
+     1,
+     14
+    ],
+    [
+     14,
+     1
+    ]
+   ],
+   "rel_gap_to_next": 0.05388900192229696,
+   "explained": 0.9003619802358014
+  },
+  {
+   "eigenvalue": 0.0007273723098526834,
+   "multiplicity": 2,
+   "cumulative": 97,
+   "modes": [
+    [
+     0,
+     21
+    ],
+    [
+     21,
+     0
+    ]
+   ],
+   "rel_gap_to_next": 0.008384029000903471,
+   "explained": 0.9018167248555068
+  },
+  {
+   "eigenvalue": 0.0007212739993124244,
+   "multiplicity": 2,
+   "cumulative": 99,
+   "modes": [
+    [
+     2,
+     10
+    ],
+    [
+     10,
+     2
+    ]
+   ],
+   "rel_gap_to_next": 0.06452007144631752,
+   "explained": 0.9032592728541317
+  },
+  {
+   "eigenvalue": 0.0006747373493444156,
+   "multiplicity": 2,
+   "cumulative": 101,
+   "modes": [
+    [
+     1,
+     15
+    ],
+    [
+     15,
+     1
+    ]
+   ],
+   "rel_gap_to_next": 0.008596076259652419,
+   "explained": 0.9046087475528205
+  }
+ ],
+ "git": {
+  "commit": "770e95f754d61c89c821ce2a9ec41d789590361e",
+  "dirty": true
+ },
+ "environment": {
+  "python": "3.12.16",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "scikit_learn": "1.10.0",
+  "pyyaml": "6.0.5",
+  "cpu_count": 4,
+  "thread_env": {
+   "OMP_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1"
+  },
+  "threadpools": [
+   {
+    "user_api": "blas",
+    "internal_api": "openblas",
+    "version": "0.3.31.dev",
+    "num_threads": 1
+   },
+   {
+    "user_api": "openmp",
+    "internal_api": "openmp",
+    "version": null,
+    "num_threads": 1
+   },
+   {
+    "user_api": "blas",
+    "internal_api": "openblas",
+    "version": "0.3.34.237.2",
+    "num_threads": 1
+   }
+  ],
+  "cpu": "AMD Ryzen 7 7435HS"
+ },
+ "wall_time_s": 0.6191518306732178
+}

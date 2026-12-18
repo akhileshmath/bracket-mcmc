@@ -1,0 +1,32 @@
+# Pilot case B, frozen pilot settings (d=16, pilot order). Reproduction only.
+name: pilot_caseB
+grid: {n: 64}
+kl:
+  ell: 0.3
+  s: 1.0            # SS in the pilot: scale of the log-coefficient
+  d: 16
+  order: pilot        # sorted = eigenvalue desc, then (i, j) lexicographic; pilot = frozen pilot order
+  sign_convention: none
+obs: {centre_lo: 0.15, centre_hi: 0.85, per_axis: 5, half_width: 0.05}   # 25 local averages
+data:
+  N: 6000
+  dtype: float32
+  path: data/pilot_SS1.npz
+surrogate:
+  Ntr: 5000
+  n_test: 500
+  r: 60
+  hidden: [384, 384]
+  lrs: [2.0e-3, 1.0e-3, 5.0e-4, 2.0e-4, 5.0e-5]
+  epochs_per_stage: 60
+  batch_size: 100
+  alpha: 1.0e-7
+  sign_convention: none
+  path: weights/pilot_SS1_net.npz
+mcmc:
+  noise: 0.01        # sigma = noise * max |G(theta_true)|
+  NS: 20000
+  beta: 0.02
+  max_refine: 400  # stall limit (pilot behaviour: reject; Phase 3 changes this)
+seeds:
+  legacy: {data: 0, train: 0, truth: 7, proposals: 1}   # pilot seeds; reproduction only
